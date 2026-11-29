@@ -1,0 +1,159 @@
+cmake not found; falling back to direct g++ and nvcc Release build.
+=== Nsight Systems: Naive (4096x4096, 100 steps) ===
+[gpu:naive] device=NVIDIA GeForce RTX 3060
+[gpu_naive] size=4096x4096 steps=100 warmup=0 reps=1 median_kernel_ms=33.813 median_total_ms=37.255 final_alive=1606452
+  raw_kernel_ms: 33.813
+  raw_total_ms:  37.255
+Generating '/tmp/nsys-report-2978.qdstrm'
+[1/8] [0%                          ] nsys_naive_31000.nsys-rep[1/8] [0%                          ] nsys_naive_31000.nsys-rep[1/8] [====27%                     ] nsys_naive_31000.nsys-rep[1/8] [============54%             ] nsys_naive_31000.nsys-rep[1/8] [=======================96%  ] nsys_naive_31000.nsys-rep[1/8] [========================100%] nsys_naive_31000.nsys-rep[1/8] [========================100%] nsys_naive_31000.nsys-rep
+[2/8] [0%                          ] nsys_naive_31000.sqlite[2/8] [1%                          ] nsys_naive_31000.sqlite[2/8] [2%                          ] nsys_naive_31000.sqlite[2/8] [3%                          ] nsys_naive_31000.sqlite[2/8] [4%                          ] nsys_naive_31000.sqlite[2/8] [5%                          ] nsys_naive_31000.sqlite[2/8] [6%                          ] nsys_naive_31000.sqlite[2/8] [7%                          ] nsys_naive_31000.sqlite[2/8] [8%                          ] nsys_naive_31000.sqlite[2/8] [9%                          ] nsys_naive_31000.sqlite[2/8] [10%                         ] nsys_naive_31000.sqlite[2/8] [11%                         ] nsys_naive_31000.sqlite[2/8] [12%                         ] nsys_naive_31000.sqlite[2/8] [13%                         ] nsys_naive_31000.sqlite[2/8] [14%                         ] nsys_naive_31000.sqlite[2/8] [=15%                        ] nsys_naive_31000.sqlite[2/8] [=16%                        ] nsys_naive_31000.sqlite[2/8] [=17%                        ] nsys_naive_31000.sqlite[2/8] [==18%                       ] nsys_naive_31000.sqlite[2/8] [==19%                       ] nsys_naive_31000.sqlite[2/8] [==20%                       ] nsys_naive_31000.sqlite[2/8] [==21%                       ] nsys_naive_31000.sqlite[2/8] [===22%                      ] nsys_naive_31000.sqlite[2/8] [===23%                      ] nsys_naive_31000.sqlite[2/8] [===24%                      ] nsys_naive_31000.sqlite[2/8] [====25%                     ] nsys_naive_31000.sqlite[2/8] [====26%                     ] nsys_naive_31000.sqlite[2/8] [====27%                     ] nsys_naive_31000.sqlite[2/8] [====28%                     ] nsys_naive_31000.sqlite[2/8] [=====29%                    ] nsys_naive_31000.sqlite[2/8] [=====30%                    ] nsys_naive_31000.sqlite[2/8] [=====31%                    ] nsys_naive_31000.sqlite[2/8] [=====32%                    ] nsys_naive_31000.sqlite[2/8] [======33%                   ] nsys_naive_31000.sqlite[2/8] [======34%                   ] nsys_naive_31000.sqlite[2/8] [======35%                   ] nsys_naive_31000.sqlite[2/8] [=======36%                  ] nsys_naive_31000.sqlite[2/8] [=======37%                  ] nsys_naive_31000.sqlite[2/8] [=======38%                  ] nsys_naive_31000.sqlite[2/8] [=======39%                  ] nsys_naive_31000.sqlite[2/8] [========40%                 ] nsys_naive_31000.sqlite[2/8] [========41%                 ] nsys_naive_31000.sqlite[2/8] [========42%                 ] nsys_naive_31000.sqlite[2/8] [=========43%                ] nsys_naive_31000.sqlite[2/8] [=========44%                ] nsys_naive_31000.sqlite[2/8] [=========45%                ] nsys_naive_31000.sqlite[2/8] [=========46%                ] nsys_naive_31000.sqlite[2/8] [==========47%               ] nsys_naive_31000.sqlite[2/8] [==========48%               ] nsys_naive_31000.sqlite[2/8] [==========49%               ] nsys_naive_31000.sqlite[2/8] [===========50%              ] nsys_naive_31000.sqlite[2/8] [===========51%              ] nsys_naive_31000.sqlite[2/8] [===========52%              ] nsys_naive_31000.sqlite[2/8] [===========53%              ] nsys_naive_31000.sqlite[2/8] [============54%             ] nsys_naive_31000.sqlite[2/8] [============55%             ] nsys_naive_31000.sqlite[2/8] [============56%             ] nsys_naive_31000.sqlite[2/8] [============57%             ] nsys_naive_31000.sqlite[2/8] [=============58%            ] nsys_naive_31000.sqlite[2/8] [=============59%            ] nsys_naive_31000.sqlite[2/8] [=============60%            ] nsys_naive_31000.sqlite[2/8] [==============61%           ] nsys_naive_31000.sqlite[2/8] [==============62%           ] nsys_naive_31000.sqlite[2/8] [==============63%           ] nsys_naive_31000.sqlite[2/8] [==============64%           ] nsys_naive_31000.sqlite[2/8] [===============65%          ] nsys_naive_31000.sqlite[2/8] [===============66%          ] nsys_naive_31000.sqlite[2/8] [===============67%          ] nsys_naive_31000.sqlite[2/8] [================68%         ] nsys_naive_31000.sqlite[2/8] [================69%         ] nsys_naive_31000.sqlite[2/8] [================70%         ] nsys_naive_31000.sqlite[2/8] [================71%         ] nsys_naive_31000.sqlite[2/8] [=================72%        ] nsys_naive_31000.sqlite[2/8] [=================73%        ] nsys_naive_31000.sqlite[2/8] [=================74%        ] nsys_naive_31000.sqlite[2/8] [==================75%       ] nsys_naive_31000.sqlite[2/8] [==================76%       ] nsys_naive_31000.sqlite[2/8] [==================77%       ] nsys_naive_31000.sqlite[2/8] [==================78%       ] nsys_naive_31000.sqlite[2/8] [===================79%      ] nsys_naive_31000.sqlite[2/8] [===================80%      ] nsys_naive_31000.sqlite[2/8] [===================81%      ] nsys_naive_31000.sqlite[2/8] [===================82%      ] nsys_naive_31000.sqlite[2/8] [====================83%     ] nsys_naive_31000.sqlite[2/8] [====================84%     ] nsys_naive_31000.sqlite[2/8] [====================85%     ] nsys_naive_31000.sqlite[2/8] [=====================86%    ] nsys_naive_31000.sqlite[2/8] [=====================87%    ] nsys_naive_31000.sqlite[2/8] [=====================88%    ] nsys_naive_31000.sqlite[2/8] [=====================89%    ] nsys_naive_31000.sqlite[2/8] [======================90%   ] nsys_naive_31000.sqlite[2/8] [======================91%   ] nsys_naive_31000.sqlite[2/8] [======================92%   ] nsys_naive_31000.sqlite[2/8] [=======================93%  ] nsys_naive_31000.sqlite[2/8] [=======================94%  ] nsys_naive_31000.sqlite[2/8] [=======================95%  ] nsys_naive_31000.sqlite[2/8] [=======================96%  ] nsys_naive_31000.sqlite[2/8] [========================97% ] nsys_naive_31000.sqlite[2/8] [========================98% ] nsys_naive_31000.sqlite[2/8] [========================99% ] nsys_naive_31000.sqlite[2/8] [========================100%] nsys_naive_31000.sqlite[2/8] [========================100%] nsys_naive_31000.sqlite
+[3/8] Executing 'nvtx_sum' stats report
+[4/8] Executing 'osrt_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)      Med (ns)    Min (ns)    Max (ns)    StdDev (ns)            Name         
+ --------  ---------------  ---------  ------------  ------------  ---------  -----------  ------------  ----------------------
+     54.6      576,092,369         15  38,406,157.9  11,493,461.0      1,630  252,979,203  67,093,573.6  poll                  
+     44.6      471,019,082        499     943,926.0     473,578.0        320   47,920,193   2,719,416.8  ioctl                 
+      0.2        2,164,708         25      86,588.3      25,291.0     13,739    1,183,448     232,913.0  mmap64                
+      0.2        1,703,449         45      37,854.4      15,510.0      1,060      110,791      34,938.1  open64                
+      0.2        1,647,125          1   1,647,125.0   1,647,125.0  1,647,125    1,647,125           0.0  pthread_cond_wait     
+      0.1        1,289,097         10     128,909.7      88,826.0     46,071      486,828     130,027.0  sem_timedwait         
+      0.1          540,289          4     135,072.3      85,336.0     62,042      307,575     115,550.9  pthread_create        
+      0.0          242,472         29       8,361.1       6,361.0        570       23,251       6,314.1  fopen                 
+      0.0          194,494         13      14,961.1       8,960.0      3,260       73,462      18,721.9  mmap                  
+      0.0           65,972         23       2,868.3       3,410.0        710        4,611       1,343.9  fclose                
+      0.0           62,513         12       5,209.4       5,360.0        470        9,270       2,864.4  write                 
+      0.0           46,251         31       1,492.0          40.0         40       44,871       8,050.8  fgets                 
+      0.0           29,219          6       4,869.8       5,570.0      1,210        7,870       2,590.9  open                  
+      0.0           28,339          4       7,084.8       6,574.5      3,770       11,420       3,357.1  pipe2                 
+      0.0           23,411         15       1,560.7       1,380.0        480        3,040         842.6  read                  
+      0.0           22,220          2      11,110.0      11,110.0     10,570       11,650         763.7  socket                
+      0.0           21,881          1      21,881.0      21,881.0     21,881       21,881           0.0  fflush                
+      0.0           21,601          2      10,800.5      10,800.5      8,401       13,200       3,393.4  fread                 
+      0.0           15,370         18         853.9         600.0        140        2,140         724.2  fcntl                 
+      0.0           14,202          3       4,734.0       3,740.0      3,461        7,001       1,968.2  munmap                
+      0.0           13,899          4       3,474.8       1,960.0      1,470        8,509       3,372.4  pthread_cond_broadcast
+      0.0           13,380          1      13,380.0      13,380.0     13,380       13,380           0.0  connect               
+      0.0           11,290         28         403.2          50.0         40        3,720         942.0  fwrite                
+      0.0            3,510          7         501.4         440.0        210        1,140         342.4  dup                   
+      0.0            3,330          1       3,330.0       3,330.0      3,330        3,330           0.0  bind                  
+      0.0              970          1         970.0         970.0        970          970           0.0  listen                
+      0.0              370          2         185.0         185.0        160          210          35.4  putc                  
+
+[5/8] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)    Max (ns)     StdDev (ns)                 Name               
+ --------  ---------------  ---------  -------------  -------------  ----------  -----------  -------------  ---------------------------------
+     88.3      347,710,333          2  173,855,166.5  173,855,166.5   1,104,426  346,605,907  244,306,440.1  cudaMalloc                       
+      8.4       33,211,704          1   33,211,704.0   33,211,704.0  33,211,704   33,211,704            0.0  cudaEventSynchronize             
+      1.8        7,002,415          1    7,002,415.0    7,002,415.0   7,002,415    7,002,415            0.0  cudaGetDeviceProperties_v2_v12000
+      0.7        2,930,493          2    1,465,246.5    1,465,246.5   1,462,991    1,467,502        3,189.8  cudaMemcpy                       
+      0.6        2,165,422          2    1,082,711.0    1,082,711.0   1,035,175    1,130,247       67,226.1  cudaFree                         
+      0.1          550,348        100        5,503.5        3,330.0       3,220      202,303       19,898.9  cudaLaunchKernel                 
+      0.0           14,850          2        7,425.0        7,425.0       3,830       11,020        5,084.1  cudaEventRecord                  
+      0.0            8,540          2        4,270.0        4,270.0         640        7,900        5,133.6  cudaEventCreate                  
+      0.0            1,970          2          985.0          985.0         410        1,560          813.2  cudaEventDestroy                 
+      0.0            1,600          1        1,600.0        1,600.0       1,600        1,600            0.0  cuModuleGetLoadingMode           
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)                                          Name                                        
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  ------------------------------------------------------------------------------------
+    100.0       33,520,283        100  335,202.8  335,202.0   334,690   336,514        230.5  life::<unnamed>::life_naive_kernel(const unsigned char *, unsigned char *, int, int)
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)      Operation     
+ --------  ---------------  -----  -----------  -----------  ---------  ---------  -----------  ------------------
+     51.4        1,399,883      1  1,399,883.0  1,399,883.0  1,399,883  1,399,883          0.0  [CUDA memcpy HtoD]
+     48.6        1,324,586      1  1,324,586.0  1,324,586.0  1,324,586  1,324,586          0.0  [CUDA memcpy DtoH]
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)      Operation     
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------
+     16.777      1    16.777    16.777    16.777    16.777        0.000  [CUDA memcpy DtoH]
+     16.777      1    16.777    16.777    16.777    16.777        0.000  [CUDA memcpy HtoD]
+
+Generated:
+    /storage/slurm/home/66070503427@cpe.kmutt.ac.th/cuda-game-of-life/results/nsys_naive_31000.nsys-rep
+    /storage/slurm/home/66070503427@cpe.kmutt.ac.th/cuda-game-of-life/results/nsys_naive_31000.sqlite
+=== Nsight Systems: Shared (4096x4096, 100 steps) ===
+[gpu:shared] device=NVIDIA GeForce RTX 3060
+[gpu_shared] size=4096x4096 steps=100 warmup=0 reps=1 median_kernel_ms=53.891 median_total_ms=56.932 final_alive=1606452
+  raw_kernel_ms: 53.891
+  raw_total_ms:  56.932
+Generating '/tmp/nsys-report-a19d.qdstrm'
+[1/8] [0%                          ] nsys_shared_31000.nsys-rep[1/8] [0%                          ] nsys_shared_31000.nsys-rep[1/8] [====26%                     ] nsys_shared_31000.nsys-rep[1/8] [===========53%              ] nsys_shared_31000.nsys-rep[1/8] [============54%             ] nsys_shared_31000.nsys-rep[1/8] [=======================96%  ] nsys_shared_31000.nsys-rep[1/8] [========================100%] nsys_shared_31000.nsys-rep[1/8] [========================100%] nsys_shared_31000.nsys-rep
+[2/8] [0%                          ] nsys_shared_31000.sqlite[2/8] [1%                          ] nsys_shared_31000.sqlite[2/8] [2%                          ] nsys_shared_31000.sqlite[2/8] [3%                          ] nsys_shared_31000.sqlite[2/8] [4%                          ] nsys_shared_31000.sqlite[2/8] [5%                          ] nsys_shared_31000.sqlite[2/8] [6%                          ] nsys_shared_31000.sqlite[2/8] [7%                          ] nsys_shared_31000.sqlite[2/8] [8%                          ] nsys_shared_31000.sqlite[2/8] [9%                          ] nsys_shared_31000.sqlite[2/8] [10%                         ] nsys_shared_31000.sqlite[2/8] [11%                         ] nsys_shared_31000.sqlite[2/8] [12%                         ] nsys_shared_31000.sqlite[2/8] [13%                         ] nsys_shared_31000.sqlite[2/8] [14%                         ] nsys_shared_31000.sqlite[2/8] [=15%                        ] nsys_shared_31000.sqlite[2/8] [=16%                        ] nsys_shared_31000.sqlite[2/8] [=17%                        ] nsys_shared_31000.sqlite[2/8] [==18%                       ] nsys_shared_31000.sqlite[2/8] [==19%                       ] nsys_shared_31000.sqlite[2/8] [==20%                       ] nsys_shared_31000.sqlite[2/8] [==21%                       ] nsys_shared_31000.sqlite[2/8] [===22%                      ] nsys_shared_31000.sqlite[2/8] [===23%                      ] nsys_shared_31000.sqlite[2/8] [===24%                      ] nsys_shared_31000.sqlite[2/8] [====25%                     ] nsys_shared_31000.sqlite[2/8] [====26%                     ] nsys_shared_31000.sqlite[2/8] [====27%                     ] nsys_shared_31000.sqlite[2/8] [====28%                     ] nsys_shared_31000.sqlite[2/8] [=====29%                    ] nsys_shared_31000.sqlite[2/8] [=====30%                    ] nsys_shared_31000.sqlite[2/8] [=====31%                    ] nsys_shared_31000.sqlite[2/8] [=====32%                    ] nsys_shared_31000.sqlite[2/8] [======33%                   ] nsys_shared_31000.sqlite[2/8] [======34%                   ] nsys_shared_31000.sqlite[2/8] [======35%                   ] nsys_shared_31000.sqlite[2/8] [=======36%                  ] nsys_shared_31000.sqlite[2/8] [=======37%                  ] nsys_shared_31000.sqlite[2/8] [=======38%                  ] nsys_shared_31000.sqlite[2/8] [=======39%                  ] nsys_shared_31000.sqlite[2/8] [========40%                 ] nsys_shared_31000.sqlite[2/8] [========41%                 ] nsys_shared_31000.sqlite[2/8] [========42%                 ] nsys_shared_31000.sqlite[2/8] [=========43%                ] nsys_shared_31000.sqlite[2/8] [=========44%                ] nsys_shared_31000.sqlite[2/8] [=========45%                ] nsys_shared_31000.sqlite[2/8] [=========46%                ] nsys_shared_31000.sqlite[2/8] [==========47%               ] nsys_shared_31000.sqlite[2/8] [==========48%               ] nsys_shared_31000.sqlite[2/8] [==========49%               ] nsys_shared_31000.sqlite[2/8] [===========50%              ] nsys_shared_31000.sqlite[2/8] [===========51%              ] nsys_shared_31000.sqlite[2/8] [===========52%              ] nsys_shared_31000.sqlite[2/8] [===========53%              ] nsys_shared_31000.sqlite[2/8] [============54%             ] nsys_shared_31000.sqlite[2/8] [============55%             ] nsys_shared_31000.sqlite[2/8] [============56%             ] nsys_shared_31000.sqlite[2/8] [============57%             ] nsys_shared_31000.sqlite[2/8] [=============58%            ] nsys_shared_31000.sqlite[2/8] [=============59%            ] nsys_shared_31000.sqlite[2/8] [=============60%            ] nsys_shared_31000.sqlite[2/8] [==============61%           ] nsys_shared_31000.sqlite[2/8] [==============62%           ] nsys_shared_31000.sqlite[2/8] [==============63%           ] nsys_shared_31000.sqlite[2/8] [==============64%           ] nsys_shared_31000.sqlite[2/8] [===============65%          ] nsys_shared_31000.sqlite[2/8] [===============66%          ] nsys_shared_31000.sqlite[2/8] [===============67%          ] nsys_shared_31000.sqlite[2/8] [================68%         ] nsys_shared_31000.sqlite[2/8] [================69%         ] nsys_shared_31000.sqlite[2/8] [================70%         ] nsys_shared_31000.sqlite[2/8] [================71%         ] nsys_shared_31000.sqlite[2/8] [=================72%        ] nsys_shared_31000.sqlite[2/8] [=================73%        ] nsys_shared_31000.sqlite[2/8] [=================74%        ] nsys_shared_31000.sqlite[2/8] [==================75%       ] nsys_shared_31000.sqlite[2/8] [==================76%       ] nsys_shared_31000.sqlite[2/8] [==================77%       ] nsys_shared_31000.sqlite[2/8] [==================78%       ] nsys_shared_31000.sqlite[2/8] [===================79%      ] nsys_shared_31000.sqlite[2/8] [===================80%      ] nsys_shared_31000.sqlite[2/8] [===================81%      ] nsys_shared_31000.sqlite[2/8] [===================82%      ] nsys_shared_31000.sqlite[2/8] [====================83%     ] nsys_shared_31000.sqlite[2/8] [====================84%     ] nsys_shared_31000.sqlite[2/8] [====================85%     ] nsys_shared_31000.sqlite[2/8] [=====================86%    ] nsys_shared_31000.sqlite[2/8] [=====================87%    ] nsys_shared_31000.sqlite[2/8] [=====================88%    ] nsys_shared_31000.sqlite[2/8] [=====================89%    ] nsys_shared_31000.sqlite[2/8] [======================90%   ] nsys_shared_31000.sqlite[2/8] [======================91%   ] nsys_shared_31000.sqlite[2/8] [======================92%   ] nsys_shared_31000.sqlite[2/8] [=======================93%  ] nsys_shared_31000.sqlite[2/8] [=======================94%  ] nsys_shared_31000.sqlite[2/8] [=======================95%  ] nsys_shared_31000.sqlite[2/8] [=======================96%  ] nsys_shared_31000.sqlite[2/8] [========================97% ] nsys_shared_31000.sqlite[2/8] [========================98% ] nsys_shared_31000.sqlite[2/8] [========================99% ] nsys_shared_31000.sqlite[2/8] [========================100%] nsys_shared_31000.sqlite[2/8] [========================100%] nsys_shared_31000.sqlite
+[3/8] Executing 'nvtx_sum' stats report
+[4/8] Executing 'osrt_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)     Med (ns)    Min (ns)   Max (ns)    StdDev (ns)            Name         
+ --------  ---------------  ---------  ------------  -----------  --------  -----------  ------------  ----------------------
+     54.3      539,967,598         15  35,997,839.9  4,729,990.0     1,230  238,409,178  63,886,969.5  poll                  
+     45.0      447,838,649        499     897,472.2    460,487.0       360   46,456,182   2,587,474.4  ioctl                 
+      0.2        2,006,560         25      80,262.4     17,831.0    13,670    1,158,477     228,012.9  mmap64                
+      0.2        1,640,454         10     164,045.4     57,542.0    37,771    1,075,157     321,600.3  sem_timedwait         
+      0.2        1,564,156         45      34,759.0     12,241.0     1,100       85,141      32,048.1  open64                
+      0.0          244,553          4      61,138.3     62,416.0    25,330       94,391      28,537.5  pthread_create        
+      0.0          209,096         29       7,210.2      6,271.0       560       19,530       5,208.7  fopen                 
+      0.0          158,693         13      12,207.2      8,810.0     1,730       60,840      15,651.6  mmap                  
+      0.0          116,021          1     116,021.0    116,021.0   116,021      116,021           0.0  pthread_cond_wait     
+      0.0           59,019         23       2,566.0      3,179.0       590        4,640       1,346.4  fclose                
+      0.0           52,722         12       4,393.5      4,260.0       420        8,670       2,618.4  write                 
+      0.0           45,561         31       1,469.7         40.0        40       44,231       7,936.2  fgets                 
+      0.0           27,549          6       4,591.5      4,165.0     1,110        8,509       2,584.2  open                  
+      0.0           25,809          4       6,452.3      5,979.5     3,310       10,540       3,218.0  pipe2                 
+      0.0           22,860          2      11,430.0     11,430.0    10,840       12,020         834.4  socket                
+      0.0           21,620          1      21,620.0     21,620.0    21,620       21,620           0.0  fflush                
+      0.0           20,011          2      10,005.5     10,005.5     8,871       11,140       1,604.4  fread                 
+      0.0           18,320         15       1,221.3      1,020.0       370        3,220         787.9  read                  
+      0.0           13,320          1      13,320.0     13,320.0    13,320       13,320           0.0  connect               
+      0.0           13,041         18         724.5        515.0       140        2,260         646.6  fcntl                 
+      0.0           12,540         28         447.9         50.0        30        4,250         995.6  fwrite                
+      0.0           12,240          3       4,080.0      3,840.0     3,370        5,030         855.6  munmap                
+      0.0            8,970          4       2,242.5      1,435.0     1,110        4,990       1,843.6  pthread_cond_broadcast
+      0.0            2,840          1       2,840.0      2,840.0     2,840        2,840           0.0  bind                  
+      0.0            2,220          7         317.1        260.0       220          580         131.7  dup                   
+      0.0              900          1         900.0        900.0       900          900           0.0  listen                
+      0.0              280          2         140.0        140.0       110          170          42.4  putc                  
+
+[5/8] Executing 'cuda_api_sum' stats report
+
+ Time (%)  Total Time (ns)  Num Calls    Avg (ns)       Med (ns)      Min (ns)    Max (ns)     StdDev (ns)                 Name               
+ --------  ---------------  ---------  -------------  -------------  ----------  -----------  -------------  ---------------------------------
+     83.1      325,512,683          2  162,756,341.5  162,756,341.5   1,094,816  324,417,867  228,623,921.9  cudaMalloc                       
+     13.6       53,312,483          1   53,312,483.0   53,312,483.0  53,312,483   53,312,483            0.0  cudaEventSynchronize             
+      1.9        7,289,698          1    7,289,698.0    7,289,698.0   7,289,698    7,289,698            0.0  cudaGetDeviceProperties_v2_v12000
+      0.8        2,984,335          2    1,492,167.5    1,492,167.5   1,447,882    1,536,453       62,629.2  cudaMemcpy                       
+      0.6        2,223,593          2    1,111,796.5    1,111,796.5   1,094,356    1,129,237       24,664.6  cudaFree                         
+      0.1          561,088        100        5,610.9        3,250.0       3,150      191,213       18,932.4  cudaLaunchKernel                 
+      0.0           12,390          2        6,195.0        6,195.0       4,160        8,230        2,877.9  cudaEventRecord                  
+      0.0            8,890          2        4,445.0        4,445.0         720        8,170        5,267.9  cudaEventCreate                  
+      0.0            2,980          2        1,490.0        1,490.0         480        2,500        1,428.4  cudaEventDestroy                 
+      0.0            2,070          1        2,070.0        2,070.0       2,070        2,070            0.0  cuModuleGetLoadingMode           
+
+[6/8] Executing 'cuda_gpu_kern_sum' stats report
+
+ Time (%)  Total Time (ns)  Instances  Avg (ns)   Med (ns)   Min (ns)  Max (ns)  StdDev (ns)                                          Name                                         
+ --------  ---------------  ---------  ---------  ---------  --------  --------  -----------  -------------------------------------------------------------------------------------
+    100.0       53,655,143        100  536,551.4  536,516.0   535,300   538,244        592.6  life::<unnamed>::life_shared_kernel(const unsigned char *, unsigned char *, int, int)
+
+[7/8] Executing 'cuda_gpu_mem_time_sum' stats report
+
+ Time (%)  Total Time (ns)  Count   Avg (ns)     Med (ns)    Min (ns)   Max (ns)   StdDev (ns)      Operation     
+ --------  ---------------  -----  -----------  -----------  ---------  ---------  -----------  ------------------
+     50.1        1,376,523      1  1,376,523.0  1,376,523.0  1,376,523  1,376,523          0.0  [CUDA memcpy HtoD]
+     49.9        1,371,787      1  1,371,787.0  1,371,787.0  1,371,787  1,371,787          0.0  [CUDA memcpy DtoH]
+
+[8/8] Executing 'cuda_gpu_mem_size_sum' stats report
+
+ Total (MB)  Count  Avg (MB)  Med (MB)  Min (MB)  Max (MB)  StdDev (MB)      Operation     
+ ----------  -----  --------  --------  --------  --------  -----------  ------------------
+     16.777      1    16.777    16.777    16.777    16.777        0.000  [CUDA memcpy DtoH]
+     16.777      1    16.777    16.777    16.777    16.777        0.000  [CUDA memcpy HtoD]
+
+Generated:
+    /storage/slurm/home/66070503427@cpe.kmutt.ac.th/cuda-game-of-life/results/nsys_shared_31000.nsys-rep
+    /storage/slurm/home/66070503427@cpe.kmutt.ac.th/cuda-game-of-life/results/nsys_shared_31000.sqlite
