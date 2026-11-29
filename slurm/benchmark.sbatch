@@ -41,11 +41,7 @@ lscpu 2>/dev/null | head -n 20 || true
 nvidia-smi
 
 echo "=== Configure & Build (Release, ENABLE_CUDA=ON) ==="
-cmake -S . -B "${BUILD_DIR}" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DENABLE_CUDA=ON \
-    -DCMAKE_CUDA_ARCHITECTURES="${CMAKE_CUDA_ARCH}"
-cmake --build "${BUILD_DIR}" -j
+CMAKE_CUDA_ARCH="${CMAKE_CUDA_ARCH}" bash scripts/build_release.sh "${BUILD_DIR}"
 
 rm -f "${CSV_FILE}"
 

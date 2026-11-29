@@ -30,14 +30,14 @@ hostname
 nvidia-smi
 
 echo "=== Configure & Build (Release, ENABLE_CUDA=ON) ==="
-cmake -S . -B "${BUILD_DIR}" \
-    -DCMAKE_BUILD_TYPE=Release \
-    -DENABLE_CUDA=ON \
-    -DCMAKE_CUDA_ARCHITECTURES="${CMAKE_CUDA_ARCH}"
-cmake --build "${BUILD_DIR}" -j
+CMAKE_CUDA_ARCH="${CMAKE_CUDA_ARCH}" bash scripts/build_release.sh "${BUILD_DIR}"
 
 echo "=== Run CPU Unit Tests ==="
-ctest --test-dir "${BUILD_DIR}" --output-on-failure
+if command -v ctest >/dev/null 2>&1 && [ -f "${BUILD_DIR}/CTestTestfile.cmake" ]; then
+    ctest --test-dir "${BUILD_DIR}" --output-on-failure
+else
+    "${BUILD_DIR}/life_cpu_tests" data
+fi
 
 echo "=== Smoke Test: 33x35 Grid, 25 Steps ==="
 "${BUILD_DIR}/life_cpu" --input data/grid_33x35.txt --steps 25 --output results/cpu_33x35_25.txt

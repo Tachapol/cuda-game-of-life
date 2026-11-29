@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+BUILD_DIR="${1:-build-cuda}"
+CMAKE_CUDA_ARCH="${CMAKE_CUDA_ARCH:-86;89}"
+
+if command -v cmake >/dev/null 2>&1; then
+    cmake -S . -B "${BUILD_DIR}" \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DENABLE_CUDA=ON \
+        -DCMAKE_CUDA_ARCHITECTURES="${CMAKE_CUDA_ARCH}"
+    cmake --build "${BUILD_DIR}" -j
+else
+    echo "cmake not found; falling back to direct g++ and nvcc Release build."
+    mkdir -p "${BUILD_DIR}"
+
+    GENCODE_FLAGS=""
+    IFS=';' read -ra ARCHS <<< "${CMAKE_CUDA_ARCH}"
+    for arch in "${ARCHS[@]}"; do
+        [ -n "${arch}" ] && GENCODE_FLAGS="${GENCODE_FLAGS} -gencode arch=compute_${arch},code=sm_${arch}"
+    done
+
+    g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Isrc \
+        src/common/grid.cpp src/common/cli.cpp src/common/benchmark.cpp \
+        src/cpu/life_cpu.cpp tests/test_cpu.cpp \
+        -o "${BUILD_DIR}/life_cpu_tests"
+
+    g++ -std=c++17 -O3 -DNDEBUG -Wall -Wextra -Wpedantic -Isrc \
+        src/common/grid.cpp src/common/cli.cpp src/common/benchmark.cpp \
+        src/cpu/life_cpu.cpp src/cpu/main_cpu.cpp \
+        -o "${BUILD_DIR}/life_cpu"
+
+    # shellcheck disable=SC2086
+    nvcc -std=c++17 -O3 -DNDEBUG -Isrc ${GENCODE_FLAGS} \
+        src/common/grid.cpp src/common/cli.cpp src/common/benchmark.cpp \
+        src/cuda/life_kernels.cu src/cuda/main_gpu.cu \
+        -o "${BUILD_DIR}/life_gpu"
+fi
