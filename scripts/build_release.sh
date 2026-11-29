@@ -39,8 +39,17 @@ else
         src/cpu/life_cpu.cpp src/cpu/main_cpu.cpp \
         -o "${BUILD_DIR}/life_cpu"
 
+    CCBIN_ARGS=()
+    for candidate in g++-12 g++-11; do
+        if command -v "${candidate}" >/dev/null 2>&1; then
+            CCBIN_ARGS=(-ccbin "$(command -v "${candidate}")")
+            break
+        fi
+    done
+
     # shellcheck disable=SC2086
-    nvcc -std=c++17 -O3 -DNDEBUG --allow-unsupported-compiler -Isrc ${GENCODE_FLAGS} \
+    nvcc -std=c++17 -O3 -DNDEBUG --allow-unsupported-compiler ${CCBIN_ARGS[@]+"${CCBIN_ARGS[@]}"} \
+        -Isrc/cuda/shim -Isrc ${GENCODE_FLAGS} \
         src/common/grid.cpp src/common/cli.cpp src/common/benchmark.cpp \
         src/cuda/life_kernels.cu src/cuda/main_gpu.cu \
         -o "${BUILD_DIR}/life_gpu"

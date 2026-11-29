@@ -35,6 +35,12 @@ if(ENABLE_CUDA)
     if(NOT DEFINED CMAKE_CUDA_ARCHITECTURES)
         set(CMAKE_CUDA_ARCHITECTURES 70 75 80 86 89)
     endif()
+    if(NOT DEFINED CMAKE_CUDA_HOST_COMPILER)
+        find_program(COMPAT_CUDA_GXX NAMES g++-12 g++-11)
+        if(COMPAT_CUDA_GXX)
+            set(CMAKE_CUDA_HOST_COMPILER "${COMPAT_CUDA_GXX}")
+        endif()
+    endif()
     enable_language(CUDA)
     set(CMAKE_CUDA_STANDARD 17)
     set(CMAKE_CUDA_STANDARD_REQUIRED ON)
@@ -44,6 +50,7 @@ if(ENABLE_CUDA)
         src/cuda/life_kernels.cu
         src/cuda/main_gpu.cu
     )
+    target_include_directories(life_gpu BEFORE PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/src/cuda/shim)
     target_link_libraries(life_gpu PRIVATE life_common)
     target_compile_options(life_gpu PRIVATE
         $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra -Wpedantic>
