@@ -6,10 +6,6 @@ Single-repository, single-CMake implementation of Conway's Game of Life with:
 - Row-major grids, toroidal (wrap-around) boundaries, and double-buffered state updates
 - Identical text I/O format, deterministic benchmark grid generation, Slurm batch scripts, and plotting tools
 
-## Team Members and Contributions
-
-- **Tachapol Chaimongkolsup (66070503427)** — Solo project: C++17 CPU reference, CUDA naive and shared-memory kernels, CMake/Slurm build & job scripts, cross-machine verification, benchmarking, performance analysis, and report.
-
 ## Hardware and Software Environment
 
 - **Development / Reference (macOS):** MacBook Air (Apple Silicon `arm64`), Apple Clang 21.0.0 (`-std=c++17 -O3`)
