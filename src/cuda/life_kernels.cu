@@ -24,10 +24,18 @@ namespace {
 
 constexpr int TILE_DIM = 16;
 constexpr int HALO_DIM = TILE_DIM + 2;
+constexpr int SMEM_STRIDE = HALO_DIM + 2;  // 20-byte row stride for 4-byte bank alignment
 
-__device__ __forceinline__ int wrap_coord_dev(int c, int n) {
-    int r = c % n;
-    return r < 0 ? r + n : r;
+__device__ __forceinline__ int fast_wrap_dev(int c, int n) {
+    if (c < 0) {
+        c += n;
+        return (c >= 0) ? c : ((c % n) + n) % n;
+    }
+    if (c >= n) {
+        c -= n;
+        return (c < n) ? c : (c % n);
+    }
+    return c;
 }
 
 __global__ void life_naive_kernel(const uint8_t* __restrict__ curr,
@@ -40,10 +48,10 @@ __global__ void life_naive_kernel(const uint8_t* __restrict__ curr,
         return;
     }
 
-    const int y_up = wrap_coord_dev(y - 1, height);
-    const int y_dn = wrap_coord_dev(y + 1, height);
-    const int x_lt = wrap_coord_dev(x - 1, width);
-    const int x_rt = wrap_coord_dev(x + 1, width);
+    const int y_up = (y == 0) ? (height - 1) : (y - 1);
+    const int y_dn = (y + 1 == height) ? 0 : (y + 1);
+    const int x_lt = (x == 0) ? (width - 1) : (x - 1);
+    const int x_rt = (x + 1 == width) ? 0 : (x + 1);
 
     const int row_up = y_up * width;
     const int row_mid = y * width;
@@ -62,27 +70,42 @@ __global__ void life_shared_kernel(const uint8_t* __restrict__ curr,
                                    uint8_t* __restrict__ next,
                                    int width,
                                    int height) {
-    __shared__ uint8_t smem[HALO_DIM][HALO_DIM];
+    __shared__ uint8_t smem[HALO_DIM][SMEM_STRIDE];
 
     const int tx = threadIdx.x;
     const int ty = threadIdx.y;
+    const int tid = ty * TILE_DIM + tx;
     const int tile_x = blockIdx.x * TILE_DIM;
     const int tile_y = blockIdx.y * TILE_DIM;
 
-    // Cooperatively load the 16x16 tile plus 1-cell halo (including corners) into 18x18 smem.
-    // All threads in the block participate so no early return happens before __syncthreads().
-    const int tid = ty * TILE_DIM + tx;
-    constexpr int num_threads = TILE_DIM * TILE_DIM;
-    constexpr int num_smem_elems = HALO_DIM * HALO_DIM;
+    // 1. Coalesced load of the 16x16 interior tile
+    const int gx_center = fast_wrap_dev(tile_x + tx, width);
+    const int gy_center = fast_wrap_dev(tile_y + ty, height);
+    smem[ty + 1][tx + 1] = curr[gy_center * width + gx_center];
 
-    for (int idx = tid; idx < num_smem_elems; idx += num_threads) {
-        const int sy = idx / HALO_DIM;
-        const int sx = idx % HALO_DIM;
-        const int gx = wrap_coord_dev(tile_x + sx - 1, width);
-        const int gy = wrap_coord_dev(tile_y + sy - 1, height);
-        smem[sy][sx] = curr[gy * width + gx];
+    // 2. Coalesced load of top and bottom 16-cell halos (both inside warp 0)
+    if (ty == 0) {
+        const int gy_top = fast_wrap_dev(tile_y - 1, height);
+        smem[0][tx + 1] = curr[gy_top * width + gx_center];
+    } else if (ty == 1) {
+        const int gy_bot = fast_wrap_dev(tile_y + TILE_DIM, height);
+        smem[TILE_DIM + 1][tx + 1] = curr[gy_bot * width + gx_center];
     }
 
+    // 3. Load left and right 18-cell halo columns (including all 4 corners)
+    if (tid >= 32 && tid < 32 + HALO_DIM) {
+        const int sy = tid - 32;
+        const int gy_halo = fast_wrap_dev(tile_y + sy - 1, height);
+        const int gx_left = fast_wrap_dev(tile_x - 1, width);
+        smem[sy][0] = curr[gy_halo * width + gx_left];
+    } else if (tid >= 64 && tid < 64 + HALO_DIM) {
+        const int sy = tid - 64;
+        const int gy_halo = fast_wrap_dev(tile_y + sy - 1, height);
+        const int gx_right = fast_wrap_dev(tile_x + TILE_DIM, width);
+        smem[sy][TILE_DIM + 1] = curr[gy_halo * width + gx_right];
+    }
+
+    // All threads in the block reach synchronization before any valid thread writes output
     __syncthreads();
 
     const int gx = tile_x + tx;
