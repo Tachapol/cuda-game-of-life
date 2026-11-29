@@ -1,0 +1,18 @@
+# Build directories
+build/
+build-*/
+cmake-build-*/
+
+# Generated results and Slurm logs (keep directory via .gitkeep)
+results/*
+!results/.gitkeep
+*.out
+*.err
+*.log
+
+# OS / Editor artifacts
+.DS_Store
+*.swp
+*.swo
+.vscode/
+.idea/
