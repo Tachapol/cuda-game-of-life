@@ -4,15 +4,6 @@
 
 namespace life {
 
-namespace {
-
-inline int wrap_coord(int c, int n) {
-    int r = c % n;
-    return r < 0 ? r + n : r;
-}
-
-}  // namespace
-
 void step_cpu(const Grid& curr, Grid& next) {
     const int w = curr.width;
     const int h = curr.height;
@@ -20,15 +11,15 @@ void step_cpu(const Grid& curr, Grid& next) {
     uint8_t* dst = next.cells.data();
 
     for (int y = 0; y < h; ++y) {
-        const int y_up = wrap_coord(y - 1, h);
-        const int y_dn = wrap_coord(y + 1, h);
+        const int y_up = (y == 0) ? (h - 1) : (y - 1);
+        const int y_dn = (y + 1 == h) ? 0 : (y + 1);
         const int row_up = y_up * w;
         const int row_mid = y * w;
         const int row_dn = y_dn * w;
 
         for (int x = 0; x < w; ++x) {
-            const int x_lt = wrap_coord(x - 1, w);
-            const int x_rt = wrap_coord(x + 1, w);
+            const int x_lt = (x == 0) ? (w - 1) : (x - 1);
+            const int x_rt = (x + 1 == w) ? 0 : (x + 1);
 
             const int neighbors =
                 src[row_up + x_lt] + src[row_up + x] + src[row_up + x_rt] +

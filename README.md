@@ -122,7 +122,13 @@ Configurable environment variables for `slurm/benchmark.sbatch`:
 
 ## Profiling with Nsight Compute (`ncu`)
 
-Run Nsight Compute in a separate interactive or batch GPU session using a small step count (e.g., `--steps 10`) so profiling completes quickly:
+Submit a dedicated Nsight Compute batch job (uses a small step count `--steps 10` so profiling finishes quickly):
+
+```bash
+sbatch --partition=<YOUR_PARTITION> slurm/profile_ncu.sbatch
+```
+
+Or run interactively:
 
 ```bash
 srun --partition=<YOUR_PARTITION> --account=<YOUR_ACCOUNT> --gres=gpu:1 --pty bash

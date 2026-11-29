@@ -5,7 +5,7 @@
 #SBATCH --cpus-per-task=4
 #SBATCH --gres=gpu:1
 #SBATCH --mem=16G
-#SBATCH --time=01:00:00
+#SBATCH --time=03:00:00
 #SBATCH --output=results/slurm-%x-%j.out
 #SBATCH --error=results/slurm-%x-%j.err
 # Cluster-specific settings (override via sbatch CLI or uncomment below):
@@ -29,9 +29,19 @@ DENSITY="${DENSITY:-0.3}"
 RUN_CPU="${RUN_CPU:-1}"
 CSV_FILE="${CSV_FILE:-results/benchmark_${SLURM_JOB_ID:-local}.csv}"
 
+if [ ! -f CMakeLists.txt ] && [ -f ../CMakeLists.txt ]; then
+    cd ..
+fi
+
+set +u
+if ! command -v module >/dev/null 2>&1; then
+    [ -f /etc/profile.d/modules.sh ] && . /etc/profile.d/modules.sh
+    [ -f /etc/profile.d/lmod.sh ] && . /etc/profile.d/lmod.sh
+fi
 if command -v module >/dev/null 2>&1; then
     module load "${CUDA_MODULE}"
 fi
+set -u
 
 mkdir -p results
 

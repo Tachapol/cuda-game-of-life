@@ -47,5 +47,6 @@ if(ENABLE_CUDA)
     target_link_libraries(life_gpu PRIVATE life_common)
     target_compile_options(life_gpu PRIVATE
         $<$<COMPILE_LANGUAGE:CXX>:-Wall -Wextra -Wpedantic>
+        $<$<COMPILE_LANGUAGE:CUDA>:--allow-unsupported-compiler>
     )
 endif()

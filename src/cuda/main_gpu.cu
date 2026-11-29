@@ -41,7 +41,7 @@ int main(int argc, char** argv) {
             return 0;
         }
 
-        std::vector<life::BenchmarkResult> all_results;
+        bool append_mode = opts.append_csv;
         for (int n : opts.sizes) {
             const life::Grid initial =
                 life::generate_random_grid(n, n, opts.seed, opts.density);
@@ -73,11 +73,12 @@ int main(int argc, char** argv) {
             res.median_kernel_ms = life::compute_median(res.kernel_ms);
             res.median_total_ms = life::compute_median(res.total_ms);
             life::print_benchmark_summary(res);
-            all_results.push_back(std::move(res));
-        }
+            std::cout << std::flush;
 
-        if (!opts.csv_path.empty()) {
-            life::write_benchmark_csv(opts.csv_path, all_results, opts.append_csv);
+            if (!opts.csv_path.empty()) {
+                life::write_benchmark_csv(opts.csv_path, {res}, append_mode);
+                append_mode = true;
+            }
         }
         return 0;
     } catch (const std::exception& ex) {
