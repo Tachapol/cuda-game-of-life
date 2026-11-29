@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="540" viewBox="0 0 880 540">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<style>svg { overflow: hidden; margin: 0; padding: 0; }text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; fill: #0f172a; }.title { font-size: 18px; font-weight: 700; }.subtitle { font-size: 13px; fill: #475569; }.axis-label { font-size: 13px; font-weight: 600; }.tick { font-size: 12px; fill: #334155; }.bar-val { font-size: 11.5px; font-weight: 600; fill: #1e293b; }.legend { font-size: 12.5px; fill: #1e293b; font-weight: 500; }</style>
+<text x="440.0" y="28" text-anchor="middle" class="title">Execution Time vs. Grid Size (1,000 Generations, Log Scale)</text>
+<text x="440.0" y="48" text-anchor="middle" class="subtitle">Median of 5 runs after warm-up on same Slurm node</text>
+<line x1="116.0" y1="70" x2="138.0" y2="70" stroke="#334155" stroke-width="2.6"/>
+<circle cx="127.0" cy="70" r="4" fill="#334155"/>
+<text x="144.0" y="74" class="legend">CPU (Single-Thread)</text>
+<line x1="300.8" y1="70" x2="322.8" y2="70" stroke="#2563eb" stroke-width="2.6"/>
+<circle cx="311.8" cy="70" r="4" fill="#2563eb"/>
+<text x="328.8" y="74" class="legend">GPU Naive (End-to-End)</text>
+<line x1="507.2" y1="70" x2="529.2" y2="70" stroke="#16a34a" stroke-width="2.6"/>
+<circle cx="518.2" cy="70" r="4" fill="#16a34a"/>
+<text x="535.2" y="74" class="legend">GPU Shared 16x16 (End-to-End)</text>
+<line x1="98" y1="468.0" x2="838" y2="468.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="472.0" text-anchor="end" class="tick">1 ms</text>
+<line x1="98" y1="405.3" x2="838" y2="405.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="409.3" text-anchor="end" class="tick">10 ms</text>
+<line x1="98" y1="342.7" x2="838" y2="342.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="346.7" text-anchor="end" class="tick">100 ms</text>
+<line x1="98" y1="280.0" x2="838" y2="280.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="284.0" text-anchor="end" class="tick">1,000 ms</text>
+<line x1="98" y1="217.3" x2="838" y2="217.3" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="221.3" text-anchor="end" class="tick">10,000 ms</text>
+<line x1="98" y1="154.7" x2="838" y2="154.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="158.7" text-anchor="end" class="tick">100,000 ms</text>
+<line x1="98" y1="92.0" x2="838" y2="92.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88" y="96.0" text-anchor="end" class="tick">1,000,000 ms</text>
+<line x1="140.0" y1="92" x2="140.0" y2="468" stroke="#f1f5f9" stroke-width="1"/>
+<text x="140.0" y="492" text-anchor="middle" class="tick">512x512</text>
+<line x1="304.0" y1="92" x2="304.0" y2="468" stroke="#f1f5f9" stroke-width="1"/>
+<text x="304.0" y="492" text-anchor="middle" class="tick">1024x1024</text>
+<line x1="468.0" y1="92" x2="468.0" y2="468" stroke="#f1f5f9" stroke-width="1"/>
+<text x="468.0" y="492" text-anchor="middle" class="tick">2048x2048</text>
+<line x1="632.0" y1="92" x2="632.0" y2="468" stroke="#f1f5f9" stroke-width="1"/>
+<text x="632.0" y="492" text-anchor="middle" class="tick">4096x4096</text>
+<line x1="796.0" y1="92" x2="796.0" y2="468" stroke="#f1f5f9" stroke-width="1"/>
+<text x="796.0" y="492" text-anchor="middle" class="tick">8192x8192</text>
+<rect x="98" y="92" width="740" height="376" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="468.0" y="522" text-anchor="middle" class="axis-label">Grid Dimensions (Width x Height)</text>
+<text x="22" y="280.0" text-anchor="middle" transform="rotate(-90 22 280.0)" class="axis-label">Median Time (ms, log10 scale)</text>
+<polyline fill="none" stroke="#334155" stroke-width="2.6" points="140.0,286.5 304.0,251.3 468.0,213.9 632.0,176.7 796.0,135.6"/>
+<circle cx="140.0" cy="286.5" r="4.5" fill="#334155"/>
+<circle cx="304.0" cy="251.3" r="4.5" fill="#334155"/>
+<circle cx="468.0" cy="213.9" r="4.5" fill="#334155"/>
+<circle cx="632.0" cy="176.7" r="4.5" fill="#334155"/>
+<circle cx="796.0" cy="135.6" r="4.5" fill="#334155"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.6" points="140.0,408.9 304.0,375.5 468.0,339.5 632.0,302.1 796.0,264.3"/>
+<rect x="136.0" y="404.9" width="8" height="8" fill="#2563eb"/>
+<rect x="300.0" y="371.5" width="8" height="8" fill="#2563eb"/>
+<rect x="464.0" y="335.5" width="8" height="8" fill="#2563eb"/>
+<rect x="628.0" y="298.1" width="8" height="8" fill="#2563eb"/>
+<rect x="792.0" y="260.3" width="8" height="8" fill="#2563eb"/>
+<polyline fill="none" stroke="#16a34a" stroke-width="2.6" points="140.0,407.5 304.0,374.6 468.0,333.8 632.0,296.5 796.0,258.7"/>
+<polygon points="140.0,402.0 145.5,407.5 140.0,413.0 134.5,407.5" fill="#16a34a"/>
+<polygon points="304.0,369.1 309.5,374.6 304.0,380.1 298.5,374.6" fill="#16a34a"/>
+<polygon points="468.0,328.3 473.5,333.8 468.0,339.3 462.5,333.8" fill="#16a34a"/>
+<polygon points="632.0,291.0 637.5,296.5 632.0,302.0 626.5,296.5" fill="#16a34a"/>
+<polygon points="796.0,253.2 801.5,258.7 796.0,264.2 790.5,258.7" fill="#16a34a"/>
+</svg>

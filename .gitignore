@@ -3,9 +3,15 @@ build/
 build-*/
 cmake-build-*/
 
-# Generated results and Slurm logs (keep directory via .gitkeep)
-results/*
-!results/.gitkeep
+# Transient Slurm/profiler artifacts (keep curated CSVs, plots, and logs in results/)
+results/tmp_*
+results/*.err
+results/*.ncu-rep
+results/*.nsys-rep
+results/*.sqlite
+results/slurm-life-smoke-30990.*
+results/slurm-life-smoke-30994.*
+results/slurm-life-smoke-30995.*
 *.out
 *.err
 *.log

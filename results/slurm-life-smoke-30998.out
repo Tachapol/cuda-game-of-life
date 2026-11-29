@@ -1,0 +1,44 @@
+=== Node & GPU ===
+gpu02.slurm.cpe.kmutt.ac.th
+Sun Nov 29 18:54:36 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3060        Off |   00000000:00:10.0 Off |                  N/A |
+| 30%   50C    P8             10W /  170W |      15MiB /  12288MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            2152      G   /usr/lib/xorg/Xorg                        4MiB |
++-----------------------------------------------------------------------------------------+
+=== Configure & Build (Release, ENABLE_CUDA=ON) ===
+cmake not found; falling back to direct g++ and nvcc Release build.
+=== Run CPU Unit Tests ===
+[PASS] block_4x4 (odd=1, even=2)
+[PASS] blinker_5x5 (odd=1, even=2)
+[PASS] glider_8x8 toroidal wrap (steps 1..4, 32)
+[PASS] grid_33x35 (odd=25, even=26, file round-trip)
+All CPU tests passed.
+=== Smoke Test: 33x35 Grid, 25 Steps ===
+[cpu] 33x35 steps=25 time_ms=0.129652 alive=169
+[gpu:naive] device=NVIDIA GeForce RTX 3060
+[gpu:naive] 33x35 steps=25 kernel_ms=0.2312 total_ms=1.3462 alive=169
+[gpu:shared] device=NVIDIA GeForce RTX 3060
+[gpu:shared] 33x35 steps=25 kernel_ms=0.167936 total_ms=0.209493 alive=169
+[PASS] 33x35 (25 steps) exact match across CPU, GPU naive, and GPU shared.
+=== Smoke Test: Fixtures (odd & even steps) ===
+[PASS] block_4x4.txt steps=1
+[PASS] block_4x4.txt steps=2
+[PASS] blinker_5x5.txt steps=1
+[PASS] blinker_5x5.txt steps=2
+[PASS] glider_8x8.txt steps=5
+[PASS] glider_8x8.txt steps=32

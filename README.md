@@ -4,7 +4,19 @@ Single-repository, single-CMake implementation of Conway's Game of Life with:
 - A single-threaded C++17 CPU reference (`life_cpu`) for macOS and Linux
 - A CUDA GPU implementation (`life_gpu`) with `--kernel naive` (global memory) and `--kernel shared` (16×16 shared-memory tile with 1-cell halo including corners)
 - Row-major grids, toroidal (wrap-around) boundaries, and double-buffered state updates
-- Identical text I/O format, deterministic benchmark grid generation, and Slurm batch scripts
+- Identical text I/O format, deterministic benchmark grid generation, Slurm batch scripts, and plotting tools
+
+## Team Members and Contributions
+
+- **Tachapol Chaimongkolsup (66070503427)** — Solo project: C++17 CPU reference, CUDA naive and shared-memory kernels, CMake/Slurm build & job scripts, cross-machine verification, benchmarking, performance analysis, and report.
+
+## Hardware and Software Environment
+
+- **Development / Reference (macOS):** MacBook Air (Apple Silicon `arm64`), Apple Clang 21.0.0 (`-std=c++17 -O3`)
+- **Slurm Compute Node (`gpu02.slurm.cpe.kmutt.ac.th`):**
+  - **CPU:** AMD Ryzen Threadripper 3960X (single-threaded baseline for same-node comparison)
+  - **GPU:** NVIDIA GeForce RTX 3060 (12 GB VRAM, Ampere SM 8.6)
+  - **Software:** CUDA Toolkit `12.2`, NVIDIA Driver `595.71.05`, GCC 13 (`g++` / `nvcc`)
 
 ## Project Structure
 
@@ -146,3 +158,36 @@ Key metrics to compare between `naive` and `shared`:
 - `dram__throughput.avg.pct_of_peak_sustained_elapsed` (DRAM bandwidth utilization)
 - `l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum` (global memory load sectors reduced by shared-memory halo reuse)
 - `launch__occupancy_achieved` (achieved occupancy)
+
+> **Cluster Permission Note:** On `gpu02.slurm.cpe.kmutt.ac.th`, `ncu` reports `ERR_NVGPUCTRPERM` (`results/slurm-life-ncu-30997.out`) because NVIDIA GPU hardware performance counters are restricted to administrators (`NVreg_RestrictProfilingToAdminUsers=1`). For user-space CUDA API & kernel timeline statistics, use Nsight Systems (`slurm/profile_nsys.sbatch`):
+>
+> ```bash
+> sbatch --partition=gpu3060 slurm/profile_nsys.sbatch
+> ```
+
+## Measured Results Summary (`gpu02`: Threadripper 3960X + RTX 3060, 1,000 Generations)
+
+All results below are medians of 5 repetitions after warm-up on the same Slurm node (`results/benchmark_combined_gpu02.csv`). End-to-end GPU times include H2D and D2H `cudaMemcpy` transfers.
+
+| Grid Size | CPU Median (ms) | Naive Kernel (ms) | Naive Total (ms) | Shared Kernel (ms) | Shared Total (ms) | CPU / Naive (Total) | CPU / Shared (Total) |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 512×512 | 788.475 | 5.958 | 6.039 | 8.417 | 8.501 | **130.57×** | **92.75×** |
+| 1024×1024 | 2,867.565 | 18.333 | 18.600 | 27.684 | 27.955 | **154.17×** | **102.58×** |
+| 2048×2048 | 11,349.010 | 74.325 | 75.144 | 125.290 | 126.175 | **151.03×** | **89.95×** |
+| 4096×4096 | 44,536.301 | 293.448 | 296.328 | 494.292 | 497.176 | **150.29×** | **89.58×** |
+| 8192×8192 | 201,744.662 | 1,173.782 | 1,184.722 | 1,973.625 | 1,985.023 | **170.29×** | **101.63×** |
+
+### Key Optimization Findings
+1. **Eliminating Integer Modulo (`%`) in Toroidal Indexing (`benchmark_30996.csv` → `benchmark_30999.csv`):** Replacing `% width`/`% height` with branch-based wrap-around reduced `8192×8192` Naive kernel time from **1,769.1 ms → 1,173.8 ms** (**1.51× faster**) and Shared kernel time from **2,171.8 ms → 1,973.6 ms**.
+2. **Naive vs. Shared Memory on Ampere (RTX 3060):** With 1-byte (`uint8_t`) cells, the naive kernel achieves **170.29×** end-to-end speedup over CPU and outperforms the shared-memory kernel because Ampere's 128 KB/SM L1/texture cache automatically coalesces and caches 2D stencil reads across adjacent warp threads without paying shared-memory store/load or `__syncthreads()` barrier overhead.
+
+Regenerate plots and summary tables from any benchmark CSV with:
+
+```bash
+python3 scripts/plot_benchmark.py results/benchmark_combined_gpu02.csv
+```
+
+## Credits and Acknowledgments
+
+- Implemented from scratch in C++17 and CUDA Runtime API without external Game of Life solver libraries.
+- `src/cuda/shim/bits/` provides minimal glibc 2.38+ / GCC 13 compatibility headers for CUDA 12.2 `nvcc` compilation on modern Linux nodes.

@@ -1,0 +1,96 @@
+=== Hardware Info ===
+gpu02.slurm.cpe.kmutt.ac.th
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  32
+On-line CPU(s) list:                     0-31
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen Threadripper 3960X 24-Core Processor
+CPU family:                              23
+Model:                                   49
+Thread(s) per core:                      1
+Core(s) per socket:                      32
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                7600.06
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif umip rdpid overflow_recov succor arch_capabilities
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               2 MiB (32 instances)
+Sun Nov 29 18:04:42 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3060        Off |   00000000:00:10.0 Off |                  N/A |
+| 50%   63C    P0             38W /  170W |      15MiB /  12288MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            2152      G   /usr/lib/xorg/Xorg                        4MiB |
++-----------------------------------------------------------------------------------------+
+=== Configure & Build (Release, ENABLE_CUDA=ON) ===
+cmake not found; falling back to direct g++ and nvcc Release build.
+=== GPU Benchmark: Naive ===
+[gpu:naive] device=NVIDIA GeForce RTX 3060
+[gpu_naive] size=512x512 steps=1000 warmup=1 reps=5 median_kernel_ms=8.692 median_total_ms=8.776 final_alive=10474
+  raw_kernel_ms: 8.692, 8.693, 8.693, 8.692, 8.691
+  raw_total_ms:  8.776, 8.779, 8.774, 8.770, 8.786
+[gpu_naive] size=1024x1024 steps=1000 warmup=1 reps=5 median_kernel_ms=29.651 median_total_ms=29.928 final_alive=44304
+  raw_kernel_ms: 29.654, 29.649, 29.651, 29.739, 29.649
+  raw_total_ms:  29.928, 29.913, 29.923, 30.022, 29.941
+[gpu_naive] size=2048x2048 steps=1000 warmup=1 reps=5 median_kernel_ms=111.254 median_total_ms=112.261 final_alive=184753
+  raw_kernel_ms: 110.530, 111.124, 111.255, 111.362, 111.254
+  raw_total_ms:  111.578, 112.156, 112.261, 112.414, 112.276
+[gpu_naive] size=4096x4096 steps=1000 warmup=1 reps=5 median_kernel_ms=440.802 median_total_ms=443.933 final_alive=724349
+  raw_kernel_ms: 440.802, 440.099, 440.890, 440.957, 440.123
+  raw_total_ms:  443.933, 443.142, 443.942, 444.059, 443.550
+[gpu_naive] size=8192x8192 steps=1000 warmup=1 reps=5 median_kernel_ms=1769.145 median_total_ms=1780.823 final_alive=2888476
+  raw_kernel_ms: 1768.770, 1769.145, 1769.409, 1769.967, 1768.901
+  raw_total_ms:  1780.182, 1780.823, 1780.982, 1781.521, 1780.716
+=== GPU Benchmark: Shared ===
+[gpu:shared] device=NVIDIA GeForce RTX 3060
+[gpu_shared] size=512x512 steps=1000 warmup=1 reps=5 median_kernel_ms=9.144 median_total_ms=9.229 final_alive=10474
+  raw_kernel_ms: 9.146, 9.145, 9.144, 9.143, 9.140
+  raw_total_ms:  9.232, 9.233, 9.224, 9.229, 9.222
+[gpu_shared] size=1024x1024 steps=1000 warmup=1 reps=5 median_kernel_ms=30.580 median_total_ms=30.942 final_alive=44304
+  raw_kernel_ms: 30.838, 30.579, 30.580, 30.577, 30.580
+  raw_total_ms:  31.093, 30.851, 30.893, 30.942, 30.999
+[gpu_shared] size=2048x2048 steps=1000 warmup=1 reps=5 median_kernel_ms=137.451 median_total_ms=138.291 final_alive=184753
+  raw_kernel_ms: 137.451, 137.453, 137.440, 137.431, 137.452
+  raw_total_ms:  138.291, 138.319, 138.323, 138.268, 138.281
+[gpu_shared] size=4096x4096 steps=1000 warmup=1 reps=5 median_kernel_ms=542.727 median_total_ms=545.856 final_alive=724349
+  raw_kernel_ms: 542.726, 542.727, 542.713, 543.829, 545.332
+  raw_total_ms:  545.759, 545.856, 545.853, 546.885, 548.475
+[gpu_shared] size=8192x8192 steps=1000 warmup=1 reps=5 median_kernel_ms=2171.783 median_total_ms=2183.373 final_alive=2888476
+  raw_kernel_ms: 2171.996, 2171.783, 2171.712, 2171.958, 2171.775
+  raw_total_ms:  2183.445, 2183.164, 2183.245, 2183.373, 2185.889
+=== CPU Benchmark (Same Slurm Node) ===
+[cpu] size=512x512 steps=1000 warmup=1 reps=5 median_kernel_ms=788.475 median_total_ms=788.475 final_alive=10474
+  raw_kernel_ms: 695.458, 685.556, 788.475, 852.000, 863.073
+  raw_total_ms:  695.458, 685.556, 788.475, 852.000, 863.073
+[cpu] size=1024x1024 steps=1000 warmup=1 reps=5 median_kernel_ms=2867.565 median_total_ms=2867.565 final_alive=44304
+  raw_kernel_ms: 2889.906, 2867.565, 2861.490, 2815.983, 2874.251
+  raw_total_ms:  2889.906, 2867.565, 2861.490, 2815.983, 2874.251
+[cpu] size=2048x2048 steps=1000 warmup=1 reps=5 median_kernel_ms=11349.010 median_total_ms=11349.010 final_alive=184753
+  raw_kernel_ms: 11270.215, 11276.711, 11377.420, 12543.801, 11349.010
+  raw_total_ms:  11270.215, 11276.711, 11377.420, 12543.801, 11349.010
+[cpu] size=4096x4096 steps=1000 warmup=1 reps=5 median_kernel_ms=44536.301 median_total_ms=44536.301 final_alive=724349
+  raw_kernel_ms: 44750.520, 44516.913, 44422.909, 44596.723, 44536.301
+  raw_total_ms:  44750.520, 44516.913, 44422.909, 44596.723, 44536.301
+[cpu] size=8192x8192 steps=1000 warmup=1 reps=5 median_kernel_ms=201744.662 median_total_ms=201744.662 final_alive=2888476
+  raw_kernel_ms: 200845.135, 201223.933, 201753.114, 202199.524, 201744.662
+  raw_total_ms:  200845.135, 201223.933, 201753.114, 202199.524, 201744.662
+=== Benchmark Complete ===
+CSV written to: results/benchmark_30996.csv

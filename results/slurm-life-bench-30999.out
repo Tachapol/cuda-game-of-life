@@ -1,0 +1,80 @@
+=== Hardware Info ===
+gpu02.slurm.cpe.kmutt.ac.th
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           48 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  32
+On-line CPU(s) list:                     0-31
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD Ryzen Threadripper 3960X 24-Core Processor
+CPU family:                              23
+Model:                                   49
+Thread(s) per core:                      1
+Core(s) per socket:                      32
+Socket(s):                               1
+Stepping:                                0
+BogoMIPS:                                7600.06
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw perfctr_core ssbd ibpb stibp vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif umip rdpid overflow_recov succor arch_capabilities
+Virtualization:                          AMD-V
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               2 MiB (32 instances)
+Sun Nov 29 18:54:54 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 595.71.05              Driver Version: 595.71.05      CUDA Version: 13.2     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 3060        Off |   00000000:00:10.0 Off |                  N/A |
+| 30%   53C    P0             33W /  170W |      15MiB /  12288MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|    0   N/A  N/A            2152      G   /usr/lib/xorg/Xorg                        4MiB |
++-----------------------------------------------------------------------------------------+
+=== Configure & Build (Release, ENABLE_CUDA=ON) ===
+cmake not found; falling back to direct g++ and nvcc Release build.
+=== GPU Benchmark: Naive ===
+[gpu:naive] device=NVIDIA GeForce RTX 3060
+[gpu_naive] size=512x512 steps=1000 warmup=1 reps=5 median_kernel_ms=5.958 median_total_ms=6.039 final_alive=10474
+  raw_kernel_ms: 5.956, 5.959, 5.958, 5.959, 5.956
+  raw_total_ms:  6.077, 6.041, 6.038, 6.039, 6.037
+[gpu_naive] size=1024x1024 steps=1000 warmup=1 reps=5 median_kernel_ms=18.333 median_total_ms=18.600 final_alive=44304
+  raw_kernel_ms: 18.343, 18.339, 18.245, 18.302, 18.333
+  raw_total_ms:  18.656, 18.645, 18.551, 18.595, 18.600
+[gpu_naive] size=2048x2048 steps=1000 warmup=1 reps=5 median_kernel_ms=74.325 median_total_ms=75.144 final_alive=184753
+  raw_kernel_ms: 74.325, 74.143, 74.307, 74.362, 74.390
+  raw_total_ms:  75.144, 74.970, 75.129, 75.196, 75.193
+[gpu_naive] size=4096x4096 steps=1000 warmup=1 reps=5 median_kernel_ms=293.448 median_total_ms=296.328 final_alive=724349
+  raw_kernel_ms: 293.252, 293.248, 293.483, 293.448, 293.606
+  raw_total_ms:  296.225, 296.252, 296.352, 296.328, 296.471
+[gpu_naive] size=8192x8192 steps=1000 warmup=1 reps=5 median_kernel_ms=1173.782 median_total_ms=1184.722 final_alive=2888476
+  raw_kernel_ms: 1173.569, 1173.782, 1173.687, 1173.817, 1176.061
+  raw_total_ms:  1184.651, 1184.744, 1184.571, 1184.722, 1187.097
+=== GPU Benchmark: Shared ===
+[gpu:shared] device=NVIDIA GeForce RTX 3060
+[gpu_shared] size=512x512 steps=1000 warmup=1 reps=5 median_kernel_ms=8.417 median_total_ms=8.501 final_alive=10474
+  raw_kernel_ms: 8.416, 8.419, 8.418, 8.417, 8.414
+  raw_total_ms:  8.499, 8.501, 8.501, 8.498, 8.503
+[gpu_shared] size=1024x1024 steps=1000 warmup=1 reps=5 median_kernel_ms=27.684 median_total_ms=27.955 final_alive=44304
+  raw_kernel_ms: 27.686, 27.681, 27.686, 27.682, 27.684
+  raw_total_ms:  27.995, 27.970, 27.939, 27.951, 27.955
+[gpu_shared] size=2048x2048 steps=1000 warmup=1 reps=5 median_kernel_ms=125.290 median_total_ms=126.175 final_alive=184753
+  raw_kernel_ms: 125.290, 125.279, 125.290, 125.274, 125.291
+  raw_total_ms:  126.134, 126.189, 126.196, 126.169, 126.175
+[gpu_shared] size=4096x4096 steps=1000 warmup=1 reps=5 median_kernel_ms=494.292 median_total_ms=497.176 final_alive=724349
+  raw_kernel_ms: 494.296, 494.288, 494.493, 494.292, 494.265
+  raw_total_ms:  497.200, 497.176, 497.374, 497.155, 497.147
+[gpu_shared] size=8192x8192 steps=1000 warmup=1 reps=5 median_kernel_ms=1973.625 median_total_ms=1985.023 final_alive=2888476
+  raw_kernel_ms: 1973.478, 1973.500, 1973.625, 1975.698, 1979.404
+  raw_total_ms:  1984.756, 1984.747, 1985.023, 1986.887, 1990.956
+=== Benchmark Complete ===
+CSV written to: results/benchmark_30999.csv

@@ -1,0 +1,10 @@
+cmake not found; falling back to direct g++ and nvcc Release build.
+=== Nsight Compute: Naive ===
+==PROF== Connected to process 3175728 (/storage/slurm/home/66070503427@cpe.kmutt.ac.th/cuda-game-of-life/build-cuda/life_gpu)
+==ERROR== ERR_NVGPUCTRPERM - The user does not have permission to access NVIDIA GPU Performance Counters on the target device 0. For instructions on enabling permissions and to get more information see https://developer.nvidia.com/ERR_NVGPUCTRPERM
+[gpu:naive] device=NVIDIA GeForce RTX 3060
+[gpu_naive] size=4096x4096 steps=10 warmup=0 reps=1 median_kernel_ms=5.373 median_total_ms=8.671 final_alive=3669201
+  raw_kernel_ms: 5.373
+  raw_total_ms:  8.671
+==PROF== Disconnected from process 3175728
+==WARNING== No kernels were profiled.
