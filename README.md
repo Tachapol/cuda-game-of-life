@@ -6,6 +6,12 @@ Single-repository, single-CMake implementation of Conway's Game of Life with:
 - Row-major grids, toroidal (wrap-around) boundaries, and double-buffered state updates
 - Identical text I/O format, deterministic benchmark grid generation, Slurm batch scripts, and plotting tools
 
+## Team Members and Contributions
+
+- **Tachapol Chaimongkolsup (66070503427)** — Project setup (CMake, Slurm scripts, grid I/O & CLI), CPU reference + unit tests, Naive CUDA kernel, correctness checks, and paper/slides 1–4 (problem, motivation & baseline).
+- **Phudid Pimpasan (66070503450)** — Shared-memory CUDA kernel (16×16 tile + 1-cell halo), modulo-to-comparison optimization, experiment setup, and paper/slides 5–6 (shared memory & method).
+- **Pakkawat Kaolim (66070503446)** — Benchmarking (`512²`–`8192²`), result plots, Nsight Systems profiling & performance analysis, and paper/slides 7–10 (results, analysis & conclusion).
+
 ## Hardware and Software Environment
 
 - **Development / Reference (macOS):** MacBook Air (Apple Silicon `arm64`), Apple Clang 21.0.0 (`-std=c++17 -O3`)
@@ -27,9 +33,15 @@ cuda-game-of-life/
 │   ├── glider_8x8.txt
 │   └── grid_33x35.txt
 ├── results/
+├── scripts/
+│   ├── build_release.sh
+│   ├── demo.sh
+│   └── plot_benchmark.py
 ├── slurm/
-│   ├── smoke.sbatch
-│   └── benchmark.sbatch
+│   ├── benchmark.sbatch
+│   ├── profile_ncu.sbatch
+│   ├── profile_nsys.sbatch
+│   └── smoke.sbatch
 ├── src/
 │   ├── common/
 │   │   ├── benchmark.{hpp,cpp}
@@ -66,6 +78,16 @@ Run the 33×35 milestone test (25 generations) on Mac:
 ```bash
 ./build/life_cpu --input data/grid_33x35.txt --steps 25 --output results/mac_cpu_33x35_25.txt
 ```
+
+## Live Demonstration (33×35, 25 Generations)
+
+Run the representative demo and correctness check with a single command:
+
+```bash
+bash scripts/demo.sh
+```
+
+The script executes the unit test suite (`life_cpu_tests`), runs the `33×35` grid for `25` generations (`data/grid_33x35.txt`), and verifies an exact 0-diff match using `diff -u` across CPU, Naive CUDA, and Shared-Memory CUDA (falling back on CPU-only hosts to comparing live CPU output against the saved RTX 3060 GPU outputs `results/gpu_naive_33x35_25.txt` and `results/gpu_shared_33x35_25.txt`).
 
 ## Slurm Cluster Setup & Configuration
 
@@ -128,7 +150,26 @@ Configurable environment variables for `slurm/benchmark.sbatch`:
 - GPU kernel time is measured with CUDA events (`cudaEventElapsedTime`) around the generation loop; GPU end-to-end time includes host-to-device and device-to-host `cudaMemcpy` transfers.
 - **Speedup reporting:** Report CPU-to-GPU speedup only when both CPU and GPU timings come from the **same Slurm node**. Use **Naive vs Shared** on the same GPU to measure the effect of shared-memory tiling.
 
-## Profiling with Nsight Compute (`ncu`)
+## Profiling Evidence (Nsight Systems & Nsight Compute)
+
+### Nsight Systems (`nsys`) Timeline Results (4096×4096, 100 Generations)
+
+Timeline profiling on `gpu02` (RTX 3060) via `slurm/profile_nsys.sbatch` is recorded in [`results/slurm-life-nsys-31000.out`](results/slurm-life-nsys-31000.out):
+
+| Metric (`4096×4096`, 100 steps, RTX 3060) | Naive (`life_naive_kernel`) | Shared (`life_shared_kernel`) |
+|---|---:|---:|
+| Kernel Launches (`cuda_gpu_kern_sum`) | 100 | 100 |
+| Avg / Median Kernel Time per Step | **335.2 µs** / 335.2 µs | **536.6 µs** / 536.5 µs |
+| Total GPU Kernel Time (100 steps) | **33.520 ms** | **53.655 ms** |
+| HtoD `cudaMemcpy` (16.777 MB, 1 call) | 1.400 ms | 1.377 ms |
+| DtoH `cudaMemcpy` (16.777 MB, 1 call) | 1.325 ms | 1.372 ms |
+| End-to-End App Time (`median_total_ms`) | 37.255 ms | 56.932 ms |
+| Final Alive Cell Count | 1,606,452 | 1,606,452 |
+
+- **Zero per-step transfer overhead:** Exactly 1 `HtoD` and 1 `DtoH` `cudaMemcpy` (`16.777 MB` each, `~2.7 ms` combined) confirm double-buffered GPU state across all 100 generations.
+- **Per-launch kernel gap:** `life_naive_kernel` averages **335.2 µs/step** vs. **536.6 µs/step** for `life_shared_kernel` (**1.60×** faster per launch at `4096×4096`), while `cudaLaunchKernel` host API overhead averages `~5.5 µs` (`~0.55 ms` total over 100 launches).
+
+### Profiling with Nsight Compute (`ncu`)
 
 Submit a dedicated Nsight Compute batch job (uses a small step count `--steps 10` so profiling finishes quickly):
 
@@ -155,7 +196,7 @@ Key metrics to compare between `naive` and `shared`:
 - `l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum` (global memory load sectors reduced by shared-memory halo reuse)
 - `launch__occupancy_achieved` (achieved occupancy)
 
-> **Cluster Permission Note:** On `gpu02.slurm.cpe.kmutt.ac.th`, `ncu` reports `ERR_NVGPUCTRPERM` (`results/slurm-life-ncu-30997.out`) because NVIDIA GPU hardware performance counters are restricted to administrators (`NVreg_RestrictProfilingToAdminUsers=1`). For user-space CUDA API & kernel timeline statistics, use Nsight Systems (`slurm/profile_nsys.sbatch`):
+> **Cluster Permission Note:** On `gpu02.slurm.cpe.kmutt.ac.th`, `ncu` reports `ERR_NVGPUCTRPERM` ([`results/slurm-life-ncu-30997.out`](results/slurm-life-ncu-30997.out)) because NVIDIA GPU hardware performance counters are restricted to administrators (`NVreg_RestrictProfilingToAdminUsers=1`). For user-space CUDA API & kernel timeline statistics, use Nsight Systems (`slurm/profile_nsys.sbatch`):
 >
 > ```bash
 > sbatch --partition=gpu3060 slurm/profile_nsys.sbatch
@@ -175,7 +216,7 @@ All results below are medians of 5 repetitions after warm-up on the same Slurm n
 
 ### Key Optimization Findings
 1. **Eliminating Integer Modulo (`%`) in Toroidal Indexing (`benchmark_30996.csv` → `benchmark_30999.csv`):** Replacing `% width`/`% height` with branch-based wrap-around reduced `8192×8192` Naive kernel time from **1,769.1 ms → 1,173.8 ms** (**1.51× faster**) and Shared kernel time from **2,171.8 ms → 1,973.6 ms**.
-2. **Naive vs. Shared Memory on Ampere (RTX 3060):** With 1-byte (`uint8_t`) cells, the naive kernel achieves **170.29×** end-to-end speedup over CPU and outperforms the shared-memory kernel because Ampere's 128 KB/SM L1/texture cache automatically coalesces and caches 2D stencil reads across adjacent warp threads without paying shared-memory store/load or `__syncthreads()` barrier overhead.
+2. **Naive vs. Shared Memory on Ampere (RTX 3060):** With 1-byte (`uint8_t`) cells, the naive kernel achieves **170.29×** end-to-end speedup over CPU and outperforms the shared-memory kernel (**1,173.8 ms** vs. **1,973.6 ms** at `8192×8192`; **335.2 µs/step** vs. **536.6 µs/step** in Nsight Systems at `4096×4096`). Because `ncu` hardware performance counters were blocked on the cluster (`ERR_NVGPUCTRPERM`), cache hit rates were not measured directly; however, given Ampere's unified 128 KB/SM L1/shared-memory architecture, the naive kernel **likely benefits from cache reuse** without paying explicit halo-loading, shared-memory store/load, or `__syncthreads()` barrier overhead.
 
 Regenerate plots and summary tables from any benchmark CSV with:
 

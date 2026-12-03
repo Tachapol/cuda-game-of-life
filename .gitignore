@@ -22,3 +22,8 @@ results/slurm-life-smoke-30995.*
 *.swo
 .vscode/
 .idea/
+
+# Local presentation / slide files (excluded from repo)
+scripts/generate_slides.py
+slides/
+*.pptx
